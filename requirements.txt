@@ -1,3 +1,6 @@
 langchain
 langchain-openai
 langchain-core
+chromadb
+sentence-transformers
+pypdf
