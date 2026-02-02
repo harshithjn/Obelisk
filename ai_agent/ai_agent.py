@@ -12,7 +12,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.language_models.chat_models import BaseChatModel
 
 # Import mock RAG layer (in a real scenario, this would be a proper dependency injection)
-from rag.rag_layer import RAGLayer
+from rag.rag import RAGSystem
 
 class ObeliskAgent:
     """
@@ -23,7 +23,7 @@ class ObeliskAgent:
 
     def __init__(
         self,
-        rag_layer: Optional[RAGLayer] = None,
+        rag_system: Optional[RAGSystem] = None,
         model_name: str = "gpt-4-turbo",
         temperature: float = 0.0,
         openai_api_key: Optional[str] = None
@@ -32,12 +32,12 @@ class ObeliskAgent:
         Initialize the Obelisk Agent.
 
         Args:
-            rag_layer: Instance of RAGLayer. If None, a default instance is created.
+            rag_system: Instance of RAGSystem. If None, a default instance is created.
             model_name: Name of the LLM model to use.
             temperature: Temperature for the LLM (0.0 for deterministic-friendly behavior).
             openai_api_key: OpenAI API key. If None, looks for OPENAI_API_KEY env var.
         """
-        self.rag_layer = rag_layer if rag_layer else RAGLayer()
+        self.rag_system = rag_system if rag_system else RAGSystem()
         self.model_name = model_name
         self.temperature = temperature
         self.model_version = "v1.0" # This could be dynamic based on the actual model details
@@ -72,9 +72,9 @@ class ObeliskAgent:
             """
         )
 
-    def _format_docs(self, docs: List[Dict[str, str]]) -> str:
+    def _format_docs(self, docs: List[Any]) -> str:
         """Format retrieved documents for the prompt."""
-        return "\n\n".join([d.get("content", "") for d in docs])
+        return "\n\n".join([d.content for d in docs])
 
     def process_query(self, user_id: str, query: str) -> Dict[str, Any]:
         """
@@ -93,11 +93,11 @@ class ObeliskAgent:
         # ---------------------------------------------------------
         # We query the RAG layer to get relevant documents based on the user's input.
         # This ensures the LLM has grounded information to answer the question.
-        docs = self.rag_layer.retrieve(query)
+        docs = self.rag_system.retrieve_docs(query)
         
         # Extract document IDs immediately for downstream audit logging.
         # This is critical for the "Traceability" requirement of Obelisk.
-        doc_ids = [doc.get("id") for doc in docs]
+        doc_ids = [doc.doc_id for doc in docs]
         
         # ---------------------------------------------------------
         # Step 2: Response Generation (LLM)
@@ -119,7 +119,7 @@ class ObeliskAgent:
         else:
             # Fallback mechanism if no LLM provider is configured (e.g. missing API key).
             # This allows the system to remain functional (albeit with mock data) for testing.
-            response_text = f"Mock response based on {len(docs)} documents. Context included: {docs[0]['content'] if docs else 'None'}"
+            response_text = f"Mock response based on {len(docs)} documents. Context included: {docs[0].content if docs else 'None'}"
 
         # ---------------------------------------------------------
         # Step 3: Result Formatting
@@ -131,7 +131,7 @@ class ObeliskAgent:
         result = {
             "response": response_text,
             "documents_used": doc_ids,
-            "model_name": self.model_name,
+            "model": self.model_name,
             "model_version": self.model_version
         }
         
