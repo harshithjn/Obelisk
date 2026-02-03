@@ -1,0 +1,28 @@
+Obelisk Financial Services - Q3 2024 Performance Report
+
+1. Executive Summary
+Obelisk Financial Services (OFS) delivered strong results in Q3 2024, with a 15% year-over-year revenue growth. Key drivers included the expansion of our AI-driven asset management platform and increased adoption of our blockchain-based settlement layer.
+
+2. Financial Highlights
+- Total Revenue: $45.2 Million (up 15% YoY)
+- Net Income: $12.8 Million (28% margin)
+- Operating Expenses: $22.5 Million
+- Earnings Per Share (EPS): $1.45
+
+3. Segment Performance
+- Asset Management: $25M revenue. AUM grew to $1.2B.
+- Blockchain Solutions: $15M revenue. Enterprise licensing deals with 3 major banks.
+- Consumer Fintech: $5.2M revenue. User base reached 500k active users.
+
+4. Operational Updates
+- Successfully launched "Obelisk Vault", a self-custody wallet for institutional clients.
+- Reduced transaction settlement times by 40% using the new Layer-2 scaling solution.
+- Hired new CTO, Sarah Chen, formerly of TechFin Global.
+
+5. Risk Management
+- Liquidity Ratio: 2.5x (well above regulatory requirement of 1.5x).
+- Cyber Security: Completed annual audit with zero critical vulnerabilities found.
+- Compliance: Full adherence to new GDPR and CCPA updates.
+
+6. Outlook for Q4 2024
+We project Q4 revenue between $48M - $50M. Focus areas include expanding into the APAC region and launching the beta version of our DeFi lending protocol.

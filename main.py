@@ -135,6 +135,14 @@ async def get_audit_logs():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/")
+async def root():
+    return {
+        "message": "Welcome to Obelisk AI Governance API",
+        "docs_url": "/docs",
+        "frontend_url": "http://localhost:8501 (Streamlit Dashboard)"
+    }
+
 @app.get("/health")
 async def health_check():
     return {"status": "ok", "blockchain_connected": blockchain_manager is not None and blockchain_manager.contract is not None}
