@@ -1,0 +1,13 @@
+langchain
+langchain-openai
+langchain-core
+chromadb
+sentence-transformers
+pypdf
+fastapi
+uvicorn
+streamlit
+web3
+py-solc-x
+requests
+pandas
